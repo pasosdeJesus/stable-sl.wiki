@@ -86,3 +86,57 @@ We notice that the Sandbox Pay Widget supports two big methods of on-ramp:
 
 In our humble opinion Orage Money of Sierra Leone is more like a Bank Transfer.
 
+Buying a stable with FonBnk witll send several requests each one with its onw `x-signature` in header
+```
+'x-signature': 'b90ddbfc7d975f32ce4f826485fc3ed0c72e4bbbe931de3ccf868af9e3ad7fae',
+```
+
+And 5 requests with the following common json fields:
+```
+    orderId: '67dfea5b4671fb2dcf105219',                                        
+    phoneNumber: '2347000000007',                                                                                                                               
+    localCurrencyAmount: 4869,                                                  
+    localCurrencyIsoCode: 'NGN',                                                                                                                                
+    countryIsoCode: 'NG',                                                       
+    provider: 'carrier',                                                        
+    amount: 3,                                                                                                                                                  
+    amountCrypto: 3,                    
+    network: 'CELO',                                                                                                                                            
+    asset: 'CUSD',                                                              
+    address: '0x6b3bc1b55b28380193733a2fd27f2639d92f14be',                      
+    memo: null,                                                                                                                                                 
+    orderParams: null,                  
+    carrierId: '618e43914f57e07d255ff351'
+```
+Beside date, the fields `status` and `resumeUrl` change and the last 2 add `hash`:
+
+1. Swap Initiated
+```
+    status: 'swap_initiated',                                                   
+    resumeUrl: 'https://sandbox-pay.fonbnk.com/ussd/67dfea5b4671fb2dcf105219',                                                                                  
+```
+
+2. Swap Buyer Confirmed
+```
+    status: 'swap_buyer_confirmed',                                             
+    resumeUrl: 'https://sandbox-pay.fonbnk.com/swap-status?orderId=67dfea5b4671fb2dcf105219',
+```
+3. Swap Seller Confirmed
+```
+    status: 'swap_seller_confirmed',                                                                                                                            
+    resumeUrl: 'https://sandbox-pay.fonbnk.com/swap-status?orderId=67dfea5b4671fb2dcf105219',
+```
+4. Pending
+```
+    status: 'pending',                                                          
+    hash: '0x6fa8c533fa09081cbd15f77af5a90dd8ac1c20a0bebac2227a7b3a475ef6e81c',
+    resumeUrl: 'https://sandbox-pay.fonbnk.com/swap-status?orderId=67dfea5b4671fb2dcf105219',
+```
+5. Complete
+```
+    status: 'complete',                                                                                                                                         
+    hash: '0x6fa8c533fa09081cbd15f77af5a90dd8ac1c20a0bebac2227a7b3a475ef6e81c',
+    resumeUrl: 'https://sandbox-pay.fonbnk.com/swap-status?orderId=67dfea5b4671fb2dcf105219',
+    carrierId: '618e43914f57e07d255ff351'
+```
+
