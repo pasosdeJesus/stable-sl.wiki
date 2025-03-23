@@ -1,4 +1,5 @@
 
+Following https://docs.fonbnk.com/on-ramp/integration-guide
 
 Test complete Webhook V1:
 ```
@@ -144,3 +145,12 @@ For bank transfers the order is the same but it changes:
 ```
 provider: 'bank_transfer',
 ```
+
+The hash correspond to the transaction on the blockchain:
+https://alfajores.celoscan.io/tx/0x43a6c1c36cce23bc213d77cbddecb269809547fc29c2d740ee5c8a8691760a30
+
+The details of the completed order of the widget give more details of the agent and the transaction:
+
+![image](https://github.com/user-attachments/assets/2794b7ff-0680-4385-832f-ff939cc47d88)
+
+
