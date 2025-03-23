@@ -87,10 +87,12 @@ We notice that the Sandbox Pay Widget supports two big methods of on-ramp:
 
 In our humble opinion Orage Money of Sierra Leone is more like a Bank Transfer.
 
-Buying a stable with FonBnk witll send several requests each one with its onw `x-signature` in header
+Buying a stable with FonBnk will send several requests each one with its onw `x-signature` in header
 ```
 'x-signature': 'b90ddbfc7d975f32ce4f826485fc3ed0c72e4bbbe931de3ccf868af9e3ad7fae',
 ```
+
+
 
 And 5 requests with the following common json fields:
 ```
@@ -109,6 +111,9 @@ And 5 requests with the following common json fields:
     orderParams: null,                  
     carrierId: '618e43914f57e07d255ff351'
 ```
+that will start only after the buyer starts the transfer:
+![image](https://github.com/user-attachments/assets/592d341a-1f06-40e4-87cd-8bcb15e75067)
+
 Beside date, the fields `status` and `resumeUrl` change and the last 2 add `hash`:
 
 1. Swap Initiated
