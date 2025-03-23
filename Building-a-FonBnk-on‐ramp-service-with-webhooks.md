@@ -140,3 +140,7 @@ Beside date, the fields `status` and `resumeUrl` change and the last 2 add `hash
     carrierId: '618e43914f57e07d255ff351'
 ```
 
+For bank transfers the order is the same but it changes:
+```
+provider: 'bank_transfer',
+```
