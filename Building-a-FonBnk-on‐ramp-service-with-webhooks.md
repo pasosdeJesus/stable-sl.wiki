@@ -153,4 +153,5 @@ The details of the completed order of the widget give more details of the agent 
 
 ![image](https://github.com/user-attachments/assets/2794b7ff-0680-4385-832f-ff939cc47d88)
 
+And link to the provided receipt in googleapis: https://storage.googleapis.com/fonbnk-user-receipts/2a72fe10-e9dc-4643-aebf-1cc93b61a225
 
