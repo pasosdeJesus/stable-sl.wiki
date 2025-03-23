@@ -80,3 +80,9 @@ I used Webhoooks V2, and used my development wallet in the sandbox.
 Take note ot the Source Param by adding it in .env
 
 
+We notice that the Sandbox Pay Widget supports two big methods of on-ramp:
+1. Bank Trasnfer
+2. Air Time
+
+In our humble opinion Orage Money of Sierra Leone is more like a Bank Transfer.
+
