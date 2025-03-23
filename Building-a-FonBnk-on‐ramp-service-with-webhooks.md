@@ -160,3 +160,5 @@ The details of the completed order of the widget give more details of the agent 
 
 And link to the provided receipt in googleapis: https://storage.googleapis.com/fonbnk-user-receipts/2a72fe10-e9dc-4643-aebf-1cc93b61a225
 
+Regarding exchange rate, today I see 1USD=1550NGN while FonBnk uses 1USDT=1573.5NGN, arond 1.5% above official rate.  It says that the fee is 0, although in the https://sandbox-dashboard.fonbnk.com/offramp/settingsi it says that it charges in CEL 2.5%
+It is 
