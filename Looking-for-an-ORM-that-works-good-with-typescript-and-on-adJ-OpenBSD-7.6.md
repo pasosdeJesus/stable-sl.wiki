@@ -12,7 +12,15 @@ Error: Please install pg package manually
   71 |         freezeTableName: true, // model and table with same name
   72 |       },
 ```
-* drizzle works, however we have encounterd problems with migrations, push/pull and with types.
+* TypeORM works.  Gives presedence to define tables in javascript and from there create in the Database. It has up an dow migrations.  Problematic in typescript projects
+```
+{
+  "error": {
+    "message": "No metadata for \"BuyQuote\" was found."
+  }
+}
+```
+* drizzle worked, however we have encounterd problems with migrations, push/pull and with types.
 ```
 services/sle.ts:85:36 - error TS2322: Type 'string' is not assignable to type 'SQL<unknown> | Aliased<unknown> | PgColumn<ColumnBaseConfig<ColumnDataType, strin
 g>, {}, {}> | PgTable<TableConfig> | SelectedFieldsFlat<...>'.
@@ -20,7 +28,3 @@ g>, {}, {}> | PgTable<TableConfig> | SelectedFieldsFlat<...>'.
 85     const regs = await db.select({ quoteId: quote }).from(quotesToBuy)                                                                                       
                                       ~~~~~~~                                  
 ```
-* TypeORM works.  Gives presedence to define tables in javascript and from there create in the Database.  This forces for example the usage of quotes in queries, i.e with the simplest example it is required to do in psql: 
-select "firstName"  from "user";
-
-
