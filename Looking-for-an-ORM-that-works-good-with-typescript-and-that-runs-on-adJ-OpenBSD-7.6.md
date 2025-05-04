@@ -22,7 +22,7 @@ Error: Please install pg package manually
   }
 }
 ```
-* drizzle is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types. For example renaming a table:
+* drizzle is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types. For example renaming a table cannot create a migration:
 ```
     TypeError: Cannot read properties of undefined (reading 'columns')
     at preparePgAlterColumns (/var/www/htdocs/stable-sl-des/packages/coordinator/node_modules/drizzle-kit/bin.cjs:27984:63)
@@ -30,6 +30,8 @@ Error: Please install pg package manually
     at Array.map (<anonymous>)
 ...
 ```
+   * Seems that people is using more `yarn drizzle-kit push` after changing db/schema.ts. Seems very hard for production sites to replicate a change.
    * `yarn drizzle-kit pull` will not use the schema configured in drizzle.config.ts but will write at `drizzle/schema.ts` and `drizzle/relations.ts`.  I guess that gives chance to compare with db/schema.ts and then copy?
+   *  `yarn drizzle-kit pull` is interesting.  HOwever seems more focused in the approach code leads, because there is on way `purchasequote` that the generated schema.ts uses for Javascript `purchaseQuote`, unless that nama is used for the table, forcing that every query will have to be done with quotes i.e "purchaseQuote" .   Or maybe pull was conceived to be run only once and after change manually db/schema and run `push`
 
 * https://kysely.dev/docs/migrations
