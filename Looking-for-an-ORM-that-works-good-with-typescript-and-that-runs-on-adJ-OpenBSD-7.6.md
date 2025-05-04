@@ -20,7 +20,7 @@ Error: Please install pg package manually
   }
 }
 ```
-* drizzle worked initially, however we have encounterd problems with migrations, push/pull and with types.
+* drizzle is the only one we could make work at build and at runtime inside a typescript project, however advancing we have encounterd problems with migrations, push/pull and with types.
 ```
 services/sle.ts:85:36 - error TS2322: Type 'string' is not assignable to type 'SQL<unknown> | Aliased<unknown> | PgColumn<ColumnBaseConfig<ColumnDataType, strin
 g>, {}, {}> | PgTable<TableConfig> | SelectedFieldsFlat<...>'.
