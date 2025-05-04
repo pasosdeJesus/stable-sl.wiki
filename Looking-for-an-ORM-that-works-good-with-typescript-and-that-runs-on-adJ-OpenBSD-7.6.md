@@ -20,7 +20,7 @@ Error: Please install pg package manually
   }
 }
 ```
-* drizzle worked, however we have encounterd problems with migrations, push/pull and with types.
+* drizzle worked initially, however we have encounterd problems with migrations, push/pull and with types.
 ```
 services/sle.ts:85:36 - error TS2322: Type 'string' is not assignable to type 'SQL<unknown> | Aliased<unknown> | PgColumn<ColumnBaseConfig<ColumnDataType, strin
 g>, {}, {}> | PgTable<TableConfig> | SelectedFieldsFlat<...>'.
