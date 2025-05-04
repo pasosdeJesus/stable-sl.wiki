@@ -22,12 +22,12 @@ Error: Please install pg package manually
   }
 }
 ```
-* drizzle is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types.
+* drizzle is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types. For example renaming a table:
 ```
-services/sle.ts:85:36 - error TS2322: Type 'string' is not assignable to type 'SQL<unknown> | Aliased<unknown> | PgColumn<ColumnBaseConfig<ColumnDataType, strin
-g>, {}, {}> | PgTable<TableConfig> | SelectedFieldsFlat<...>'.
-                                        
-85     const regs = await db.select({ quoteId: quote }).from(quotesToBuy)                                                                                       
-                                      ~~~~~~~                                  
+    TypeError: Cannot read properties of undefined (reading 'columns')
+    at preparePgAlterColumns (/var/www/htdocs/stable-sl-des/packages/coordinator/node_modules/drizzle-kit/bin.cjs:27984:63)
+    at /var/www/htdocs/stable-sl-des/packages/coordinator/node_modules/drizzle-kit/bin.cjs:30211:16
+    at Array.map (<anonymous>)
+...
 ```
 * https://kysely.dev/docs/migrations
