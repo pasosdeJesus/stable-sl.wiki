@@ -30,4 +30,6 @@ Error: Please install pg package manually
     at Array.map (<anonymous>)
 ...
 ```
+   * `yarn drizzle-kit pull` will not use the schema configured in drizzle.config.ts but will write at `drizzle/schema.ts` and `drizzle/relations.ts`.  I guess that gives chance to compare with db/schema.ts and then copy?
+
 * https://kysely.dev/docs/migrations
