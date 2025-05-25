@@ -47,4 +47,4 @@ Up to now is the only one we could make work at build and at runtime inside the 
 
 # Kysely
 
-We need to try it https://kysely.dev/docs/migrations
+Although they claim no to be an ORM because it is PostgreSQL specifi, we need to try it https://kysely.dev/docs/migrations
