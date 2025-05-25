@@ -1,6 +1,6 @@
 We experimented by creating a new project and by incorporating an ORM to https://github.com/pasosdeJesus/stable-sl
 
-* prism requires some binaries and there are no binaries for OpenBSD/adJ
+* Prism requires some binaries and there are no binaries for OpenBSD/adJ. I notice that it doesn't support FreeBSD either although there has been some work for that since 2020: https://github.com/prisma/prisma/issues/3091   It is complex that prism requires rust that is well know for its low portability. For example FreeBSD in in Tier 2 but OpenBSD is not even in tier 2.5 but in tier 3: https://rust-lang.github.io/rustup-components-history/
 * sequelize works in new project. Also gives presedence to define in javascript, but gives more control on the name of the tables and columns. With sequelize-cli provides up and down migration. However sequelize-cli always pluralizes in the migration that it creates, forcing manual edition. And the biggest issue is incompatibility with typescript:
 ```
 Error: Please install pg package manually
