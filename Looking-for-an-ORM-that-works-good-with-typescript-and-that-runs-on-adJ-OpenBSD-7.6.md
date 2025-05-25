@@ -1,7 +1,12 @@
 We experimented by creating a new project and by incorporating an ORM to https://github.com/pasosdeJesus/stable-sl
 
-* Prism requires some binaries and there are no binaries for OpenBSD/adJ. I notice that it doesn't support FreeBSD either although there has been some work for that since 2020: https://github.com/prisma/prisma/issues/3091   It is complex that prism requires rust that is well know for its low portability. For example FreeBSD in in Tier 2 but OpenBSD is not even in tier 2.5 but in tier 3: https://rust-lang.github.io/rustup-components-history/
-* sequelize works in new project. Also gives presedence to define in javascript, but gives more control on the name of the tables and columns. With sequelize-cli provides up and down migration. However sequelize-cli always pluralizes in the migration that it creates, forcing manual edition. And the biggest issue is incompatibility with typescript:
+# Prism
+
+It requires some binaries and there are no binaries for OpenBSD/adJ. I notice that it doesn't support FreeBSD either although there has been some work for that since 2020: https://github.com/prisma/prisma/issues/3091   It is complex that prism requires rust that is well know for its low portability. For example FreeBSD in in Tier 2 but OpenBSD is not even in tier 2.5 but in tier 3: https://rust-lang.github.io/rustup-components-history/
+
+# sequelize 
+
+It works in new project. Also gives presedence to define in javascript, but gives more control on the name of the tables and columns. With sequelize-cli provides up and down migration. However sequelize-cli always pluralizes in the migration that it creates, forcing manual edition. And the biggest issue is incompatibility with typescript:
 ```
 Error: Please install pg package manually
     at getQuoteToBuy (services/sle.ts:69:22)
@@ -14,7 +19,10 @@ Error: Please install pg package manually
   71 |         freezeTableName: true, // model and table with same name
   72 |       },
 ```
-* TypeORM works in new project.  It gives presedence to define tables in javascript and from there create in the Database. It has up an dow migrations.  Problematic to incorporate in existing typescript projects, we could solve building problems but not runtime problem:
+
+# TypeORM
+
+It works in new project.  It gives presedence to define tables in javascript and from there create in the Database. It has up an dow migrations.  Problematic to incorporate in existing typescript projects, we could solve building problems but not runtime problem:
 ```
 {
   "error": {
@@ -22,7 +30,9 @@ Error: Please install pg package manually
   }
 }
 ```
-* drizzle is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types. For example renaming a table cannot create a migration:
+# drizzle
+
+Up to now is the only one we could make work at build and at runtime inside the typescript project, however advancing we have encounterd problems with migrations, push/pull and with types. For example renaming a table cannot create a migration:
 ```
     TypeError: Cannot read properties of undefined (reading 'columns')
     at preparePgAlterColumns (/var/www/htdocs/stable-sl-des/packages/coordinator/node_modules/drizzle-kit/bin.cjs:27984:63)
@@ -32,6 +42,9 @@ Error: Please install pg package manually
 ```
    * Seems that people is using more `yarn drizzle-kit push` after changing db/schema.ts. Seems very hard for production sites to replicate a change.
    * `yarn drizzle-kit pull` will not use the schema configured in drizzle.config.ts but will write at `drizzle/schema.ts` and `drizzle/relations.ts`.  I guess that gives chance to compare with db/schema.ts and then copy?
-   *  `yarn drizzle-kit pull` is interesting.  HOwever seems more focused in the approach code leads, because there is on way `purchasequote` that the generated schema.ts uses for Javascript `purchaseQuote`, unless that nama is used for the table, forcing that every query will have to be done with quotes i.e "purchaseQuote" .   Or maybe pull was conceived to be run only once and after change manually db/schema and run `push`
+   *  `yarn drizzle-kit pull` is interesting.  HOwever seems more focused in the approach code leads, because there is on way `purchasequote` that the generated schema.ts uses for Javascript `purchaseQuote`, unless that name is used for the table, forcing that every query will have to be done with quotes i.e "purchaseQuote" .   Or maybe pull was conceived to be run only once and after change manually db/schema and run `push`
 
-* https://kysely.dev/docs/migrations
+
+# Kysely
+
+We need to try it https://kysely.dev/docs/migrations
