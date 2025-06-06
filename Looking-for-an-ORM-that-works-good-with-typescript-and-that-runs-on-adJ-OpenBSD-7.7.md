@@ -43,6 +43,7 @@ Up to now is the only one we could make work at build and at runtime inside the 
    * Seems that people is using more `yarn drizzle-kit push` after changing db/schema.ts. Seems very hard for production sites to replicate a change.
    * `yarn drizzle-kit pull` will not use the schema configured in drizzle.config.ts but will write at `drizzle/schema.ts` and `drizzle/relations.ts`.  I guess that gives chance to compare with db/schema.ts and then copy?
    *  `yarn drizzle-kit pull` is interesting.  HOwever seems more focused in the approach code leads, because there is on way `purchasequote` that the generated schema.ts uses for Javascript `purchaseQuote`, unless that name is used for the table, forcing that every query will have to be done with quotes i.e "purchaseQuote" .   Or maybe pull was conceived to be run only once and after change manually db/schema and run `push`
+  * The lack of proper migratios has been acknowledged and discussed by the developers and the community: https://github.com/drizzle-team/drizzle-orm/discussions/1339
 
 
 # Kysely
