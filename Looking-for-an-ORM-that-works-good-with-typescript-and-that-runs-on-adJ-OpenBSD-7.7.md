@@ -57,8 +57,10 @@ We started a new project like this:
 % cd kysely-p1
 % git init
 % pnpm init
+% echo node_modules >> .gitignore
 % pnpm add dotenv kysely kysely-postgres-js pg
 % pnpm add -D @types/node @types/pg kysely-ctl typescript
+% pnpm i
 % npx tsc --init --pretty -t es2017 -m nodenext
 ```
 
@@ -89,7 +91,7 @@ Create the file `.env.templat` with example of the configuration of the database
 DB_HOST=/var/www/var/run/postgresql/                                                                                                                            
 DB_NAME=nombre_db                                                                                                                                               
 DB_USER=usuario                                                                                                                                                 
-DB_PASSWD=clave 
+DB_PASSWORD=clave 
 ```
 Copy it to `.env` making sure to exclude it from uploading to the git repository and fill it with the correct information of the database:
 ```
@@ -98,12 +100,26 @@ Copy it to `.env` making sure to exclude it from uploading to the git repository
 % vi .env
 ```
 
-Create a configuration file for `kysely-ctl` at `.config/kysely.config.ts` with the following contents:
+Creates a configuration file for `kysely-ctl` at `.config/kysely.config.ts` with the following contents:
 ```
 import { PostgresDialect } from 'kysely'                                                                                                                        
 import { defineConfig, getKnexTimestampPrefix } from 'kysely-ctl'                                                                                               
 import 'dotenv/config'                                                                                                                                          
 import { Pool } from 'pg';
 
-
-./node_modules/.bin/kysely init
+export default defineConfig({                                                                                                                                   
+  dialect: new PostgresDialect({                                                                                                                                
+    pool: new Pool({                                                                                                                                            
+      host: process.env.DB_HOST,                                                                                                                                
+      database: process.env.DB_NAME,                                                                                                                            
+      user: process.env.DB_USER,                                                                                                                                
+      password: process.env.DB_PASSWORD,                                                                                                                        
+      port: 5432,                                                                                                                                               
+    }),                                                                                                                                                         
+  }),                                                                                                                                                           
+  migrations: {                                                                                                                                                 
+    migrationFolder: "migrations",                                                                                                                              
+    getMigrationPrefix: getKnexTimestampPrefix,                                                                                                                 
+  },
+})
+```
