@@ -48,17 +48,18 @@ Up to now is the only one we could make work at build and at runtime inside the 
 
 # Kysely
 
-Although they claim no to be an ORM because it is PostgreSQL specifi, we need to try it https://kysely.dev/docs/migrations
+Although they claim no to be an ORM because it is PostgreSQL specific, we need to try it https://kysely.dev/docs/migrations
 
 We started a new project like this:
 
 ```sh
 % mkdir kysely-p1
 % cd kysely-p1
+% git init
 % pnpm init
 % pnpm add dotenv kysely kysely-postgres-js pg
 % pnpm add -D @types/node @types/pg kysely-ctl typescript
-% npx tsc --init --pretty -t es5 -m esnext
+% npx tsc --init --pretty -t es2017 -m nodenext
 ```
 
 Then edit `package.json` and `tsconfig.json` and improve them (for example by removing comments).
@@ -82,5 +83,27 @@ And create the database, for example `kyselyp1`:
 ```sh
 % createdb -U kysely -h /var/www/var/run/postgresql kyselyp1
 ```
+
+Create the file `.env.templat` with example of the configuration of the database:
+```
+DB_HOST=/var/www/var/run/postgresql/                                                                                                                            
+DB_NAME=nombre_db                                                                                                                                               
+DB_USER=usuario                                                                                                                                                 
+DB_PASSWD=clave 
+```
+Copy it to `.env` making sure to exclude it from uploading to the git repository and fill it with the correct information of the database:
+```
+% echo .env >> .gitignore
+% cp .env.template .env
+% vi .env
+```
+
+Create a configuration file for `kysely-ctl` at `.config/kysely.config.ts` with the following contents:
+```
+import { PostgresDialect } from 'kysely'                                                                                                                        
+import { defineConfig, getKnexTimestampPrefix } from 'kysely-ctl'                                                                                               
+import 'dotenv/config'                                                                                                                                          
+import { Pool } from 'pg';
+
 
 ./node_modules/.bin/kysely init
