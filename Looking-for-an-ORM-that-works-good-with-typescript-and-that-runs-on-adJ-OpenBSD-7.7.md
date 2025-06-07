@@ -87,21 +87,21 @@ And create the database, for example `kyselyp1`:
 ```
 
 Create the file `.env.templat` with example of the configuration of the database:
-```
+```sh
 DB_HOST=/var/www/var/run/postgresql/                                                                                                                            
 DB_NAME=nombre_db                                                                                                                                               
 DB_USER=usuario                                                                                                                                                 
 DB_PASSWORD=clave 
 ```
 Copy it to `.env` making sure to exclude it from uploading to the git repository and fill it with the correct information of the database:
-```
+```sh
 % echo .env >> .gitignore
 % cp .env.template .env
 % vi .env
 ```
 
 Creates a configuration file for `kysely-ctl` at `.config/kysely.config.ts` with the following contents:
-```
+```ts
 import { PostgresDialect } from 'kysely'                                                                                                                        
 import { defineConfig, getKnexTimestampPrefix } from 'kysely-ctl'                                                                                               
 import 'dotenv/config'                                                                                                                                          
@@ -123,3 +123,40 @@ export default defineConfig({
   },
 })
 ```
+
+Generate a template for your first migration:
+
+```sh
+$ ./node_modules/.bin/kysely migrate:make create_purchasequote
+```
+
+And edit the generated file in the migrations directory (for example `20250607212916_create_purchasequote.ts`) to create the table in the `up` method and to delete it in the `down` method:
+```ts
+import type { Kysely } from 'kysely'                                                                                                                            
+                                                                                                                                                                
+export async function up(db: Kysely<any>): Promise<void> {                                                                                                      
+  // For more info, see: https://kysely.dev/docs/migrations                                                                                                     
+  await db.schema                                                                                                                                               
+    .createTable('purchasequote')                                                                                                                               
+    .addColumn('senderPhone', 'varchar(15)', (col) => col.notNull())                                                                                            
+    .addColumn('senderName', 'varchar(80)', (col) => col.notNull())                                                                                             
+    .addColumn('senderWallet', 'varchar(50)', (col) => col.notNull())                                                                                           
+    .addColumn('usdPriceInSle', 'real', (col) => col.notNull())                                                                                                 
+    .addColumn('maximum', 'real', (col) => col.notNull())                                                                                                       
+    .addColumn('minimum', 'real', (col) => col.notNull())                                                                                                       
+    .addColumn('timestamp', 'bigint', (col) => col.notNull())                                                                                                   
+    .addColumn('token', 'varchar(32)', (col) => col.notNull())                                                                                                  
+    .execute();                                                                                                                                                 
+}                                                                                                                                                               
+                                                                                                                                                                
+export async function down(db: Kysely<any>): Promise<void> {                                                                                                    
+  await db.schema.dropTable('purchasequote').execute()                                                                                                          
+}
+```
+
+
+Run this migration with
+```sh
+node_modules/.bin/kysely migrate up
+```
+
