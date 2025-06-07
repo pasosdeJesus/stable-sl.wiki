@@ -92,6 +92,7 @@ DB_HOST=/var/www/var/run/postgresql/
 DB_NAME=nombre_db                                                                                                                                               
 DB_USER=usuario                                                                                                                                                 
 DB_PASSWORD=clave 
+DATABASE_URL=postgres://${DB_USER}:${DB_PASSWORD}@localhost/${DB_NAME}
 ```
 Copy it to `.env` making sure to exclude it from uploading to the git repository and fill it with the correct information of the database:
 ```sh
@@ -218,3 +219,10 @@ Time: 0,672 ms
 
 Time: 0,508 ms
 ```
+
+Using `kysely-codegen` generate interfaces for each table in the database in the file `./db/db.d.ts`: 
+```sh
+% mkdir db
+% ./node_modules/.bin/kysely-codegen --out-file ./db/db.d.ts
+```
+
