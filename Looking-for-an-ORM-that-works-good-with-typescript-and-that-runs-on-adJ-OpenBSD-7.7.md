@@ -49,3 +49,38 @@ Up to now is the only one we could make work at build and at runtime inside the 
 # Kysely
 
 Although they claim no to be an ORM because it is PostgreSQL specifi, we need to try it https://kysely.dev/docs/migrations
+
+We started a new project like this:
+
+```sh
+% mkdir kysely-p1
+% cd kysely-p1
+% pnpm init
+% pnpm add dotenv kysely kysely-postgres-js pg
+% pnpm add -D @types/node @types/pg kysely-ctl typescript
+% npx tsc --init --pretty -t es5 -m esnext
+```
+
+Then edit `package.json` and `tsconfig.json` and improve them (for example by removing comments).
+
+At this point you can create a user for PostgreSQL (e.g `kysely`)
+```sh
+% doas su - _postgresql
+% createuser kysely -s -h /var/www/var/run/postgresql/ -U postgres
+% psql -h /var/www/var/run/postgresql/ -U postgres
+> alter user kysely with password 'MiClave';
+> \q
+% exit 
+```
+
+And to simplify interaction with the database, configure the new user and password in `~/.pgpass` with:
+```sh
+% echo "*:*:*:kysely:MiClave" >> ~/.pgpass
+```
+
+And create the database, for example `kyselyp1`:
+```sh
+% createdb -U kysely -h /var/www/var/run/postgresql kyselyp1
+```
+
+./node_modules/.bin/kysely init
