@@ -59,7 +59,7 @@ We started a new project like this:
 % pnpm init
 % echo node_modules >> .gitignore
 % pnpm add dotenv kysely kysely-postgres-js pg
-% pnpm add -D @types/node @types/pg kysely-ctl typescript
+% pnpm add -D @types/node @types/pg kysely-codegen kysely-ctl typescript
 % pnpm i
 % npx tsc --init --pretty -t es2017 -m nodenext
 ```
@@ -86,7 +86,7 @@ And create the database, for example `kyselyp1`:
 % createdb -U kysely -h /var/www/var/run/postgresql kyselyp1
 ```
 
-Create the file `.env.templat` with example of the configuration of the database:
+Create the file `.env.template` with example of the configuration of the database:
 ```sh
 DB_HOST=/var/www/var/run/postgresql/                                                                                                                            
 DB_NAME=nombre_db                                                                                                                                               
@@ -158,5 +158,63 @@ export async function down(db: Kysely<any>): Promise<void> {
 Run this migration with
 ```sh
 node_modules/.bin/kysely migrate up
+◐ Starting migration up                                                         
+✔ Migration complete                                                            
+ℹ Ran 1 migration:                                                                                                                                              
+[✓] 20250607212916_create_purchasequote
 ```
 
+After that you can inspect the database and the generated tables:
+```
+$ psql -U kysely -h /var/www/var/run/postgresql kyselyp1
+#  \dt                                                                                                       
+                List of relations                                                                                                                               
+ Schema |         Name          | Type  | Owner                                                                                                                 
+--------+-----------------------+-------+--------                                                                                                               
+ public | kysely_migration      | table | kysely                                                                                                                
+ public | kysely_migration_lock | table | kysely                                                                                                                
+ public | purchasequote         | table | kysely                                                                                                                
+(3 rows)                                            
+# \d purchasequote                                                                                          
+                      Table "public.purchasequote"                                                                                                              
+    Column     |         Type          | Collation | Nullable | Default                                                                                         
+---------------+-----------------------+-----------+----------+---------                                                                                        
+ senderPhone   | character varying(15) |           | not null |                                                                                                 
+ senderName    | character varying(80) |           | not null |                                                                                                 
+ senderWallet  | character varying(50) |           | not null |                                                                                                 
+ usdPriceInSle | real                  |           | not null |                                                                                                 
+ maximum       | real                  |           | not null |                                                                                                 
+ minimum       | real                  |           | not null | 
+ timestamp     | bigint                |           | not null | 
+ token         | character varying(32) |           | not null |
+# \d kysely_migration
+                   Table "public.kysely_migration"
+  Column   |          Type          | Collation | Nullable | Default 
+-----------+------------------------+-----------+----------+---------
+ name      | character varying(255) |           | not null | 
+ timestamp | character varying(255) |           | not null | 
+Indexes:
+    "kysely_migration_pkey" PRIMARY KEY, btree (name)
+# \d kysely_migration_lock
+                Table "public.kysely_migration_lock"
+  Column   |          Type          | Collation | Nullable | Default 
+-----------+------------------------+-----------+----------+---------
+ id        | character varying(255) |           | not null | 
+ is_locked | integer                |           | not null | 0
+Indexes:
+    "kysely_migration_lock_pkey" PRIMARY KEY, btree (id)
+# select * from kysely_migration;
+                name                 |        timestamp         
+-------------------------------------+--------------------------
+ 20250607212916_create_purchasequote | 2025-06-07T22:19:26.589Z
+(1 row)
+
+Time: 0,672 ms
+# select * from kysely_migration_lock;
+       id       | is_locked 
+----------------+-----------
+ migration_lock |         0
+(1 row)
+
+Time: 0,508 ms
+```
