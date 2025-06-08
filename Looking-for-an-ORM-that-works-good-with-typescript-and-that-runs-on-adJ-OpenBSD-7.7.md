@@ -97,7 +97,7 @@ DB_HOST=/var/www/var/run/postgresql/
 DB_NAME=nombre_db                                                                                                                                               
 DB_USER=usuario                                                                                                                                                 
 DB_PASSWORD=clave 
-DATABASE_URL=postgres://${DB_USER}:${DB_PASSWORD}@localhost/${DB_NAME}
+DATABASE_URL=postgres://$DB_USER:$DB_PASSWORD@localhost/$DB_NAME
 ```
 Copy it to `.env` making sure to exclude it from uploading to the git repository and fill it with the correct information of the database:
 ```sh
