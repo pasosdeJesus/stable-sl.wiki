@@ -180,6 +180,7 @@ $ psql -U kysely -h /var/www/var/run/postgresql kyselyp1
                       Table "public.purchasequote"                                                                                                              
     Column     |         Type          | Collation | Nullable | Default                                                                                         
 ---------------+-----------------------+-----------+----------+---------                                                                                        
+ id            | integer               |           | not null | nextval('purchasequote_id_seq'::regclass)
  senderPhone   | character varying(15) |           | not null |                                                                                                 
  senderName    | character varying(80) |           | not null |                                                                                                 
  senderWallet  | character varying(50) |           | not null |                                                                                                 
@@ -226,3 +227,9 @@ Using `kysely-codegen` generate interfaces for each table in the database in the
 % ./node_modules/.bin/kysely-codegen --out-file ./db/db.d.ts
 ```
 
+
+And now to do the basic operations in `index.ts`:
+
+```ts
+
+```
