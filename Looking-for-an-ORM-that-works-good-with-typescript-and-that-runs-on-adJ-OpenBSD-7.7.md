@@ -48,9 +48,14 @@ Up to now is the only one we could make work at build and at runtime inside the 
 
 # Kysely
 
-Although they claim no to be an ORM because it is PostgreSQL specific, we need to try it https://kysely.dev/docs/migrations
+https://kysely.dev/
 
-We started a new project like this:
+Although Kysely claims not to be an ORM, we have found that along with `kysely-codegen` and `kysely-ctl` it allows:
+* To have up and down migrations and mananging them from the command line
+* To generate database interfaces in typescript from the PostgreSQL database allowing that the database leads the development.
+
+It doesn't support aggregate functions among others, but it has an `execute` method that allows to run raw SQL.
+The current documentation is not so easy, for example it doesn't have an example on how to use it to start a project, but we do that here:
 
 ```sh
 % mkdir kysely-p1
