@@ -232,17 +232,17 @@ Using `kysely-codegen` generate interfaces for each table in the database in the
 And now to do the basic operations in `index.ts`:
 
 ```ts
-import { Insertable, Kysely, PostgresDialect } from "kysely"
-import "dotenv/config"
+import { Insertable, Kysely, PostgresDialect, sql } from 'kysely';
+import 'dotenv/config'
 
-import defineConfig from "./.config/kysely.config.ts"
-import { DB, Purchasequote } from "./db/db.d.ts"
+import defineConfig from './.config/kysely.config.ts'
+import { DB, Purchasequote } from './db/db.d.ts';
 
 const db = new Kysely<DB>({
   dialect: defineConfig.dialect
 })
 
-let rquote:Insertable<Purchasequote> = {
+let nquote:Insertable<Purchasequote> = {
   minimum: 200,
   maximum: 20,
   senderName: "E",
@@ -253,31 +253,42 @@ let rquote:Insertable<Purchasequote> = {
   usdPriceInSle: 23.3,
 }
 
-let nquote = await db
-  .insertInto("purchasequote")
-  .values(rquote)
+let iquote = await db
+  .insertInto('purchasequote')
+  .values(nquote)
   .returningAll()
   .executeTakeFirstOrThrow()
-console.log("nquote=", nquote)
+console.log("After insert iquote=", iquote)
 
-let rows = await db.selectFrom("purchasequote").selectAll().execute();
-console.log("rows=", rows)
+let rows = await db.selectFrom('purchasequote').selectAll().execute();
+console.log("Query of all rows=", rows)
+
+let crows = await sql<number[]>`select count(*) from purchasequote`.execute(db)
+console.log("Count of rows=", crows.rows[0].count)
 
 let uquote:Updatable<Purchasequote> = {
   minimum: 300,
   maximum: 30,
   usdPriceInSle: 24,
 }
-let rupdate=await db.updateTable("purchasequote").set(uquote).where("id", "=", nquote.id).execute()
-console.log("rupdate=", rupdate)
+let rupdate=await db.updateTable('purchasequote').set(uquote).where('id', '=', iquote.id).execute()
+console.log("After update rupdate=", rupdate)
 
 rows = await db.selectFrom('purchasequote').selectAll().execute();
-console.log("rows=", rows)
+console.log("Query of all rows=", rows)
 
-let rdelete = await db.deleteFrom("purchasequote").where("id", "=", nquote.id)
+let rdelete = await db.deleteFrom('purchasequote').where('id', '=', iquote.id)
   .returningAll()
   .executeTakeFirst()
-console.log("rdelete=", rdelete)
+console.log("After delete rdelete=", rdelete)
+
+
+crows = await sql<number[]>`select count(*) from purchasequote`.execute(db)
+console.log("Count of rows=", crows.rows[0].count)
 
 await db.destroy();
+```
+And run with
+```sh
+% tsx index
 ```
