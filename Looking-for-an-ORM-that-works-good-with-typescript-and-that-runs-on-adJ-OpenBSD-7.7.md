@@ -232,5 +232,52 @@ Using `kysely-codegen` generate interfaces for each table in the database in the
 And now to do the basic operations in `index.ts`:
 
 ```ts
+import { Insertable, Kysely, PostgresDialect } from "kysely"
+import "dotenv/config"
 
+import defineConfig from "./.config/kysely.config.ts"
+import { DB, Purchasequote } from "./db/db.d.ts"
+
+const db = new Kysely<DB>({
+  dialect: defineConfig.dialect
+})
+
+let rquote:Insertable<Purchasequote> = {
+  minimum: 200,
+  maximum: 20,
+  senderName: "E",
+  senderPhone: "0",
+  senderWallet: "0xa",
+  timestamp: "11",
+  token: "t",
+  usdPriceInSle: 23.3,
+}
+
+let nquote = await db
+  .insertInto("purchasequote")
+  .values(rquote)
+  .returningAll()
+  .executeTakeFirstOrThrow()
+console.log("nquote=", nquote)
+
+let rows = await db.selectFrom("purchasequote").selectAll().execute();
+console.log("rows=", rows)
+
+let uquote:Updatable<Purchasequote> = {
+  minimum: 300,
+  maximum: 30,
+  usdPriceInSle: 24,
+}
+let rupdate=await db.updateTable("purchasequote").set(uquote).where("id", "=", nquote.id).execute()
+console.log("rupdate=", rupdate)
+
+rows = await db.selectFrom('purchasequote').selectAll().execute();
+console.log("rows=", rows)
+
+let rdelete = await db.deleteFrom("purchasequote").where("id", "=", nquote.id)
+  .returningAll()
+  .executeTakeFirst()
+console.log("rdelete=", rdelete)
+
+await db.destroy();
 ```
