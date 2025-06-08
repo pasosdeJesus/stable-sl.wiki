@@ -139,6 +139,7 @@ export async function up(db: Kysely<any>): Promise<void> {
   // For more info, see: https://kysely.dev/docs/migrations                                                                                                     
   await db.schema                                                                                                                                               
     .createTable('purchasequote')                                                                                                                               
+    .addColumn('id', 'serial', (col) => col.primaryKey())
     .addColumn('senderPhone', 'varchar(15)', (col) => col.notNull())                                                                                            
     .addColumn('senderName', 'varchar(80)', (col) => col.notNull())                                                                                             
     .addColumn('senderWallet', 'varchar(50)', (col) => col.notNull())                                                                                           
